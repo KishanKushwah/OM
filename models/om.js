@@ -2,6 +2,8 @@ const mongoose = require ("mongoose");
 const Schema = mongoose.Schema;
 
 const omSchema = new Schema({
+    slok: String,
+    hindi: String,
     name: String,
     marks: Number,
     email: String,
