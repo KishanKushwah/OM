@@ -11,20 +11,28 @@
     <div class="search">
       <form action="/oms" method="GET" enctype="multipart/form-data" >
           
-        <input  type="text" placeholder="search any name or middle word" name="q" email="email" class="search-container"/>
-             <!-- <input type="file" /> -->
+        <input  type="text" placeholder="search in Hindi, English, or Slok ..." name="search" email="email" class="search-container"/>
+            
          <button class="submit">Search</button>
         <br>
         <br>
-         <% for(let data of upcomingData) {%>
+          <% for(let data of upcomingData) {%> 
+         
         <div class="new ">
-           <%=  data.name  %> 
+          
+           
+           <%=  data.slok  %> 
             <br>
-            <%= data.marks %>
-             <br>
-            <%= data.email %>
+            <hr class="new-hr">
+            <%= data.hindi %>
+            <br>
+            <hr class="new-hr">
+            <%= data.english %>
+            <br>
+            <hr class="new-hr">
          </div>
-         <% } %>
+       <% } %>
+         
        </form>
     </div>
     <br> 

@@ -8,6 +8,9 @@ body{
     height: 100%;
     width: 100%;
 }
+hr{
+    background-color: white;
+}
 .main{
      background-color: #3f3030;
      border: 0.5px solid rgb(12, 7, 7);
@@ -25,8 +28,12 @@ body{
     padding : 20px;
     margin-left: 100px;
     margin-right: 100px;
-    font-size: medium;
+    font-size: large;
     color: rgb(218, 211, 211);
+}
+.new-hr{
+    background-color: white;
+    
 }
 .form-control{
        background-color: #504444;
