@@ -20,6 +20,7 @@ module.exports.index = async(req, res) => {
            }
    
            let upcomingData = await OM.find(filter);
+             await new  Promise((resolve) => setTimeout(resolve, 2000));
            res.render("show", { upcomingData});
        }catch (err) {
            console.error(err);
