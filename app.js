@@ -9,7 +9,7 @@ const path = require("path");
 const mongoose =require("mongoose");
 const OM = require("./models/om.js");
 const Geeta = require("./models/geeta.js");
-const Divya = require("./models/divya.js");
+
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
