@@ -3,7 +3,6 @@ const router = express.Router();
 const wrapAsync = require("../utils/wrapAsync.js");
 const OM = require("../models/om.js");
 const Geeta = require("../models/geeta.js");
-const Divya = require("../models/divya.js");
 const Param = require("../models/param.js");
 const Prakarti = require("../models/prakarti.js");
 const Prakarti3 = require("../models/prakarti3.js");
@@ -53,10 +52,10 @@ router.get("/", async(req, res) => {
         }
        
         // let upcomingData = await OM.find(filter).limit(50);
-        let [ omResults, geetaResults,  divyaResults , paramResults, prakartiResults, prakarti3Results, prushyatamResults, shardhaResults, dhayanResults]= await Promise.all([
+        let [ omResults, geetaResults,   paramResults, prakartiResults, prakarti3Results, prushyatamResults, shardhaResults, dhayanResults]= await Promise.all([
             OM.find(filter).limit(500),
             Geeta.find(filter).limit(500),
-            Divya.find(filter).limit(500),
+           
             Param.find(filter).limit(500),
             Prakarti.find(filter).limit(500),
             Prakarti3.find(filter).limit(500),
@@ -65,7 +64,7 @@ router.get("/", async(req, res) => {
             Dhayan.find(filter).limit(500)
         ]);
 
-        let upcomingData = [ ...omResults, ...geetaResults , ...divyaResults , ...paramResults, ... prakartiResults, ...prakarti3Results, ...prushyatamResults, ... shardhaResults, ...dhayanResults];
+        let upcomingData = [ ...omResults, ...geetaResults  , ...paramResults, ... prakartiResults, ...prakarti3Results, ...prushyatamResults, ... shardhaResults, ...dhayanResults];
       
 
         res.render("show", { upcomingData});
