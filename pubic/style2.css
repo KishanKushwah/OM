@@ -1,0 +1,30 @@
+body{
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #c7bfbf;
+}
+
+.home{
+    border: 1px solid black;
+    border-radius: 1.5rem;
+    background-color: azure;
+    width: 300px;
+    height: 400px;
+    padding: 10px;
+}
+.login{
+    background-color: rgb(106, 100, 100);
+    border: 1px solid black;
+    border-radius: 1.5rem;
+    margin-top: 5px;
+    font-size: 10px;
+    margin-left: 700px;
+    display: block;
+
+
+}
+hr{
+    color: black;
+}

@@ -1,26 +1,24 @@
 <% layout("/layouts/boilerplate") %>
 
 <body>
-    <br>
-    <br>
   
   <div class="main ">
-    <br>
-    <br>
-
+   <br>
     <div class="search">
-      <form action="/oms" method="GET" enctype="multipart/form-data" >
-          
-        <input  type="text" placeholder="search in Hindi, English, or Slok ..." name="search" email="email" class="search-container"/>
-            
-         <button class="submit">Search</button>
+      <form action="/oms" method="GET" class="search-form" enctype="multipart/form-data" >
+        <div class="search-box">
+          <input rows="1" type="text" placeholder="search in Hindi, English, or Slok ..." name="search" email="email" class="search-container"/>
+            <button type=submit class="search-btn" aria-label="Search" class="submit">
+              <svg xmlna="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" ></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+        </div>
+      </form>
         <br>
-        <br>
-          <% for(let data of upcomingData) {%> 
-         
-        <div class="new ">
-          
-           
+        <% for(let data of upcomingData) {%> 
+         <div class="new ">
            <%=  data.slok  %> 
             <br>
             <hr class="white-divider">
@@ -32,23 +30,10 @@
             <hr class="new-hr">
          </div>
        <% } %>
-         
-       </form>
-    </div>
+        </div>
     <br> 
     <br>
-<!--  
-    
-          <% for(let data of upcomingData) {%>
-         <div class="new ">
-             <%=  data.name  %>
-            <br>
-            <%= data.marks %>
-            <br>
-              <%= data.email %>
-         </div>
-         <% } %>
-      </form>  -->
+
      </div>
        <br>
     <br>

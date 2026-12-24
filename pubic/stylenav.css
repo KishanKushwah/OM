@@ -1,0 +1,17 @@
+body{
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #cdc8c8;
+}
+.navLogin{
+    width: 300px;
+    height:400px;
+    background-color: aliceblue;
+    border: 1px solid black;
+    border-radius: 1.5rem;
+    margin-left: 10px;
+    padding-left: 10px;
+    box-shadow: 0.3;
+}

@@ -1,0 +1,14 @@
+const mongoose = require("mongoose");
+const bhagktiSchema = new mongoose.Schema({
+    slok: String,
+    hindi: String,
+    english: String,
+    embedding:{
+        type:[Number],
+        required: true
+    }
+});
+
+
+const Bhagkti = mongoose.model("Bhagkti", bhagktiSchema);
+module.exports = Bhagkti;

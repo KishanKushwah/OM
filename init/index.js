@@ -2,7 +2,9 @@ const mongoose = require("mongoose");
 const initData = require("./data.js");
 const OM = require("../models/om.js");
 
+
 const MONGO_URL="mongodb://127.0.0.1:27017/OM";
+
 main().then(()=>{
     console.log("connected to db");
 }).catch((err)=>{

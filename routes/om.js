@@ -2,15 +2,19 @@ const express = require("express");
 const router = express.Router();
 const wrapAsync = require("../utils/wrapAsync.js");
 const OM = require("../models/om.js");
+const Geeta = require("../models/geeta.js");
+const Divya = require("../models/divya.js");
+const Param = require("../models/param.js");
+const Prakarti = require("../models/prakarti.js");
+const Prakarti3 = require("../models/prakarti3.js");
+const Prushyatam = require("../models/prushyatam.js");
+const Shardha = require("../models/shardha.js");
 const omController = require("../controllers/oms.js");
 const multer  = require('multer')
 const { storage } =require("../cloudConfig.js");
 const upload = multer({ storage });
 const { spawn } = require("child_process");
 const path = require("path");
-
-
-
 
 
 //index route
@@ -29,71 +33,39 @@ router.post("/name", upload.single('uploaded_file'), (req, res) => {
     res.send(req.file);
 });
 
-// router.get("/", async(req, res)=>{
-//    try{
-//     let { name } = req.query;
-//     console.log(name);
-//     let upcomingData = await  OM.find({
-//             name: {
-//                 $regex: searchText,
-//                 $options: "i"
-//             }
-//         });
-//     console.log(upcomingData);
-//     res.render("show.ejs", { upcomingData });
-//     }catch(err){
-//     console.error(err);
-//     res.status(500).send("Error loading data");
-//    }
-// });
 
-// router.get("/", async (req, res) => {
-//     try {
-//         // Receive search text from HTML form
-//         let searchText = req.query.q || "";
-
-//         // Remove extra spaces
-//         searchText = searchText.trim();
-
-//         // Search database using regex
-//         let upcomingData = await OM.find({
-//             name: {
-//                 $regex: searchText,
-//                 $options: "i"
-//             }
-//         });
-
-//         console.log(searchText);
-//         console.log(upcomingData);
-//         //wait 2 seconds 
-//         await new Promise((resolve) => setTimeout(resolve, 2000));
-
-//         // Send matching data to EJS
-//         res.render("show.ejs", { upcomingData });
-
-//     } catch (error) {
-//         console.log(error);
-//         res.status(500).send("Error loading data");
-//     }
-// });
 
 router.get("/", async(req, res) => {
     try {
         let { search = ""} = req.query;
+        // let search = normalizeHinglish(req.query.search || "");
         let filter = {};
 
         if(search.trim()) {
             let regex = { $regex: search.trim(), $options: "i"};
             filter.$or = [
-                
-                { slok: regex },
-                { hindi: regex },
-                { english: regex}
-            ];
+               { slok: regex },
+               { hindi: regex },
+               { english: regex },
+               { hinglish: regex }
+           ];
         }
+       
+        // let upcomingData = await OM.find(filter).limit(50);
+        let [ omResults, geetaResults,  divyaResults , paramResults, prakartiResults, prakarti3Results, prushyatamResults, shardhaResults, dhayanResults]= await Promise.all([
+            OM.find(filter).limit(500),
+            Geeta.find(filter).limit(500),
+            Divya.find(filter).limit(500),
+            Param.find(filter).limit(500),
+            Prakarti.find(filter).limit(500),
+            Prakarti3.find(filter).limit(500),
+            Prushyatam.find(filter).limit(500),
+            Shardha.find(filter).limit(500),
+            Dhayan.find(filter).limit(500),
+        ]);
 
-        let upcomingData = await OM.find(filter);
-        await new  Promise((resolve) => setTimeout(resolve, 2000));
+        let upcomingData = [ ...omResults, ...geetaResults , ...divyaResults , ...paramResults, ... prakartiResults, ...prakarti3Results, ...prushyatamResults, ... shardhaResults, ...dhayanResults];
+      
 
         res.render("show", { upcomingData});
     }catch (err) {
@@ -101,6 +73,8 @@ router.get("/", async(req, res) => {
         res.status(500).send("Server Error");
     }
 });
+
+
 router.get("/run-cpp", (req, res) => {
     // Receive query from HTML
     const query = req.query.q || "";
@@ -133,22 +107,6 @@ router.get("/run-cpp", (req, res) => {
         res.send(output);
     });
 });
-// router.get("/", async (req, res) => {
-//     try {
-//         let searchText = req.query.q;
-
-//         let  results = await OM.find({
-//             name: {
-//                 $regex: searchText,
-//                 $options: "i"
-//             }
-//         });
-//     res.render("show.ejs", { upcomingData });
-
-//     } catch (error) {
-//         res.status(500).json({ message: error.message });
-//     }
-// });
 
 
 module.exports = router;

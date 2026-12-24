@@ -8,13 +8,18 @@ const app = express();
 const path = require("path");
 const mongoose =require("mongoose");
 const OM = require("./models/om.js");
+const Geeta = require("./models/geeta.js");
+const Divya = require("./models/divya.js");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
 const flash = require("connect-flash");
+const { MongoClient } = require("mongodb");
+
 
 const oms = require("./routes/om.js");
+
 
 // const MONGO_URL ="mongodb://127.0.0.1:27017/OM";
 
@@ -31,10 +36,6 @@ async function main() {
   await mongoose.connect(dbUrl);
 
 }
-
-
-
-
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -72,9 +73,15 @@ const sessionOptions = {
 app.get("/", (req, res) => {
     res.send("Hi, I am root");
 });
-
-
-
+app.get("/home", (req, res) => {
+    res.render("home.ejs");
+});
+app.get("/atharvedha", (req, res) => {
+    res.render("atharveha.ejs");
+});
+app.get("/navLogin", (req, res) => {
+    res.render("navLogin.ejs");
+});
 
 
 
@@ -88,6 +95,33 @@ app.use((req, res, next) => {
 
 
 app.use("/oms", oms);
+// const indexDefinition = {
+//     fields: [{
+//         type:"vector",
+//         path: "embedding",
+//         numDimensions:1536,
+//         similarity:"cosine",
+//     },
+//    ],
+// };
+// async function run(){
+//     await mongoose.connect(process.env.MONGO_URL);
+
+//     await Om.collection.createSearchIndex({
+//         name:"vector_index",
+//         type:"vectorSearch",
+//         definition: indexDefinition,
+//     });
+//     await Geeta.collection.createSearchIndex({
+//         name:"vector_index",
+//         type:"vectorSearch",
+//         definition: indexDefinition,
+//     });
+//     console.log("Vector indexes created");
+//     await mongoose.disconnect();
+// }
+// run();
+
 
 // app.use((req,res, next)=>{
 //     res.locals.success = req.flash("success");
@@ -115,9 +149,6 @@ app.get("/hello", (req,res)=>{
     res.locals.successMsg = req.flash("success");
     res.render("page.ejs", {name:req.session.name});
 });
-
-
-
 
 app.listen(8080, ()=>{
         console.log("Server is listening at port 8080");
