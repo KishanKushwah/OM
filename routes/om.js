@@ -9,6 +9,7 @@ const Prakarti = require("../models/prakarti.js");
 const Prakarti3 = require("../models/prakarti3.js");
 const Prushyatam = require("../models/prushyatam.js");
 const Shardha = require("../models/shardha.js");
+const Dhayan = require("../models/dhayan.js");
 const omController = require("../controllers/oms.js");
 const multer  = require('multer')
 const { storage } =require("../cloudConfig.js");
@@ -61,7 +62,7 @@ router.get("/", async(req, res) => {
             Prakarti3.find(filter).limit(500),
             Prushyatam.find(filter).limit(500),
             Shardha.find(filter).limit(500),
-            Dhayan.find(filter).limit(500),
+            Dhayan.find(filter).limit(500)
         ]);
 
         let upcomingData = [ ...omResults, ...geetaResults , ...divyaResults , ...paramResults, ... prakartiResults, ...prakarti3Results, ...prushyatamResults, ... shardhaResults, ...dhayanResults];

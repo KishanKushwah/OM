@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
 const dhayanSchema = new mongoose.Schema({
     slok: String,
     hindi: String,
